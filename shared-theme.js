@@ -63,8 +63,7 @@
     location.pathname.includes("/uni/") ||
     location.pathname.includes("/cv/") ||
     location.pathname.includes("/html/") ||
-    location.pathname.includes("/pages/") ||
-    location.pathname.includes("/transfer/");
+    location.pathname.includes("/pages/");
   const isStandaloneContentPage = location.pathname.includes("/html/");
 
   // One shared responsive menu: desktop links remain visible; mobile uses a dropdown.

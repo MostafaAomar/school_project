@@ -1,12 +1,11 @@
-const CACHE_NAME = "learning-platform-shell-v32";
-const RUNTIME_CACHE = "learning-platform-runtime-v7";
+const CACHE_NAME = "learning-platform-shell-v33";
+const RUNTIME_CACHE = "learning-platform-runtime-v8";
 const APP_SHELL = [
   "./index.html",
   "./uni/index.html",
   "./cv/index.html",
   "./styles.css?v=31",
   "./styles.css",
-  "./transfer/index.html",
   "./pages/plan.html",
   "./pages/writing.html",
   "./html/handwrite.html",
