@@ -13,5 +13,23 @@
     },
     "icon": "https://raw.githubusercontent.com/MostafaAomar/school_project/f12c00d8f90d7f721baa8156b5564f7140a0a995/images/grade9_s.png",
     "externalLink": null
+  },
+  {
+    "gradeId": "grade6",
+    "title": {
+      "ar": "الصف السادس",
+      "en": "Grade 6"
+    },
+    "icon": "https://raw.githubusercontent.com/MostafaAomar/school_project/f12c00d8f90d7f721baa8156b5564f7140a0a995/images/grade6_w.png",
+    "externalLink": null
+  },
+  {
+    "gradeId": "grade5",
+    "title": {
+      "ar": "الصف الخامس",
+      "en": "Grade 5"
+    },
+    "icon": "https://raw.githubusercontent.com/MostafaAomar/school_project/f12c00d8f90d7f721baa8156b5564f7140a0a995/images/grade5_w.png",
+    "externalLink": null
   }
 ]

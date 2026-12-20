@@ -1,0 +1,23 @@
+{
+  "textContent": {
+    "ar": "كتاب الصف الخامس التفاعلي. اضغط على الرابط بالأسفل لفتح الكتاب.",
+    "en": "Grade 5 interactive book. Click the link below to open it."
+  },
+  "videoUrl": "",
+  "audioUrl": "",
+  "audioType": "audio/mp3",
+  "externalLinks": [
+    {
+      "type": "text",
+      "url": "data/subjects/english/grade5/index_w.html",
+      "text": {
+        "ar": "افتح كتاب الطالب في صفحة كاملة",
+        "en": "Open the student book"
+      },
+      "title": {
+        "ar": "كتاب الطالب",
+        "en": "Student book"
+      }
+    }
+  ]
+}
