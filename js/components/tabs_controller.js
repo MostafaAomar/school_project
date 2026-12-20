@@ -339,9 +339,20 @@ function resetTimerDisplay(duration = DEFAULT_QUIZ_DURATION_SECONDS) {
  * @param {object} lessonContent - The detailed content object for the lesson.
  * @param {object} lessonBasicInfo - *Basic* info (ID, title object) passed from navigator.
  */
+function setLessonSectionVisible(contentArea, visible) {
+    const section = contentArea?.closest('.lesson-section');
+    if (!section) return;
+    section.hidden = !visible;
+    section.style.display = visible ? '' : 'none';
+}
+
 function populateLessonContentPanel(lessonContent, lessonBasicInfo) {
     const state = getCurrentState();
     const currentLang = state.currentLanguage || 'ar';
+
+    // Reset visibility for every newly selected lesson. Empty sections are hidden below.
+    [lessonTextContentArea, lessonVideoContentArea, lessonAudioContentArea, lessonExternalLinksArea]
+        .forEach(area => setLessonSectionVisible(area, true));
 
     if (!lessonBasicInfo ) {
          console.error("[Tabs Controller] Cannot populate lesson panel - missing basic lesson info.");
@@ -375,8 +386,10 @@ function populateLessonContentPanel(lessonContent, lessonBasicInfo) {
     if (lessonContent.textContent && (lessonContent.textContent[currentLang] || lessonContent.textContent['en'])) {
         renderBilingualText(lessonTextContentArea, lessonContent.textContent, 'lesson-text');
         lessonTextContentArea.classList.remove('lesson-section-content');
+        setLessonSectionVisible(lessonTextContentArea, true);
     } else {
-        lessonTextContentArea.classList.add('lesson-section-content'); // Add class for :empty styling
+        lessonTextContentArea.classList.add('lesson-section-content');
+        setLessonSectionVisible(lessonTextContentArea, false);
     }
   
       if (lessonContent.videoUrl && typeof lessonContent.videoUrl === 'string' && lessonContent.videoUrl.trim() !== '') {
@@ -401,16 +414,19 @@ function populateLessonContentPanel(lessonContent, lessonBasicInfo) {
 
              videoWrapper.appendChild(iframe);
              lessonVideoContentArea.appendChild(videoWrapper);
-             lessonVideoContentArea.classList.remove('lesson-section-content'); // Remove empty placeholder style
+             lessonVideoContentArea.classList.remove('lesson-section-content');
+             setLessonSectionVisible(lessonVideoContentArea, true)
         } else {
               // URL was provided but couldn't be converted
               console.warn(`[Tabs Controller] Invalid video URL format or could not convert: ${lessonContent.videoUrl}`);
               lessonVideoContentArea.innerHTML = '<p class="info-message">رابط الفيديو غير صالح أو غير مدعوم.</p>';
-              lessonVideoContentArea.classList.add('lesson-section-content'); // Keep placeholder style
+              lessonVideoContentArea.classList.add('lesson-section-content');
+              setLessonSectionVisible(lessonVideoContentArea, true)
         }
     } else {
-         // No video URL provided
-         lessonVideoContentArea.classList.add('lesson-section-content'); // Ensure empty placeholder style applies
+         // No video URL: hide the whole empty section, not just its contents.
+         lessonVideoContentArea.classList.add('lesson-section-content');
+         setLessonSectionVisible(lessonVideoContentArea, false);
     }
  if (lessonContent.audioUrl && typeof lessonContent.audioUrl === 'string' && lessonContent.audioUrl.trim() !== '') {
         console.log(`[Tabs Controller] Rendering audio: ${lessonContent.audioUrl}`);
@@ -428,18 +444,22 @@ function populateLessonContentPanel(lessonContent, lessonBasicInfo) {
         audio.appendChild(document.createTextNode('متصفحك لا يدعم تشغيل هذا النوع من الملفات الصوتية.'));
 
         lessonAudioContentArea.appendChild(audio);
-        lessonAudioContentArea.classList.remove('lesson-section-content'); // Remove empty placeholder style
+        lessonAudioContentArea.classList.remove('lesson-section-content');
+        setLessonSectionVisible(lessonAudioContentArea, true);
     } else {
-        // No audio URL provided
-        lessonAudioContentArea.classList.add('lesson-section-content'); // Ensure empty placeholder style applies
+        // No audio URL: hide the whole empty section.
+        lessonAudioContentArea.classList.add('lesson-section-content');
+        setLessonSectionVisible(lessonAudioContentArea, false);
     }
     // External Links (use links from DETAILED content)
     const linksToRender = lessonContent.externalLinks || [];
     if (linksToRender.length > 0) {
         renderExternalLinks(linksToRender, lessonExternalLinksArea);
         lessonExternalLinksArea.classList.remove('lesson-section-content');
+        setLessonSectionVisible(lessonExternalLinksArea, true);
     } else {
         lessonExternalLinksArea.classList.add('lesson-section-content');
+        setLessonSectionVisible(lessonExternalLinksArea, false);
     }
 
     // --- Configure Start Quiz Button (RELY ON QUIZ ENGINE TO CHECK FOR questions.json) ---

@@ -24,7 +24,9 @@
     '.lb-frame-wrap{position:relative;width:100%;border-radius:14px;overflow:hidden;background:#2a2b4d;' +
     'box-shadow:0 10px 30px rgba(20,20,60,.28);border:1px solid rgba(0,0,0,.08)}' +
     '.lb-frame-wrap iframe{display:block;width:100%;height:min(88vh,860px);min-height:440px;border:0}' +
-    '.lb-hint{margin:8px 2px 0;font-size:.85em;opacity:.75;text-align:center}';
+    '.lb-hint{margin:8px 2px 0;font-size:.85em;opacity:.75;text-align:center}' +
+    '.lb-reopen{display:block;width:100%;margin:12px 0;padding:12px 16px;border:0;border-radius:10px;background:#2463d3;color:#fff;font:700 15px system-ui,sans-serif;cursor:pointer}' +
+    '.lb-reopen[hidden]{display:none}';
   document.head.appendChild(css);
 
   function buildSection() {
@@ -87,7 +89,23 @@
       f.setAttribute('allowfullscreen', '');
       f.setAttribute('loading', 'lazy');
       f.setAttribute('src', b.url);
+      var reopen = document.createElement('button');
+      reopen.type = 'button';
+      reopen.className = 'lb-reopen';
+      reopen.textContent = 'إعادة فتح الكتاب من حيث توقفت';
+      reopen.hidden = true;
+      reopen.addEventListener('click', function () {
+        f.style.display = 'block';
+        reopen.hidden = true;
+        try {
+          var childWindow = f.contentWindow;
+          childWindow.dispatchEvent(new childWindow.Event('resize'));
+          childWindow.document.dispatchEvent(new childWindow.Event('rf-layout'));
+          childWindow.focus();
+        } catch (_) {}
+      });
       wrap.appendChild(f);
+      wrap.appendChild(reopen);
       item.appendChild(wrap);
       list.appendChild(item);
     });
@@ -113,6 +131,22 @@
       render(sec, books);
     }
   }
+
+  // The book iframe sends this message when its close button is pressed.
+  // Hiding (not removing) the iframe keeps its live page position, zoom and answers in memory.
+  window.addEventListener('message', function (event) {
+    if (event.origin !== location.origin) return;
+    if (!event.data || event.data.type !== 'rafeeq-close-book') return;
+    var frames = document.querySelectorAll('#' + SECTION_ID + ' iframe');
+    for (var i = 0; i < frames.length; i++) {
+      var frame = frames[i];
+      if (frame.contentWindow !== event.source) continue;
+      frame.style.display = 'none';
+      var reopen = frame.parentNode.querySelector('.lb-reopen');
+      if (reopen) reopen.hidden = false;
+      break;
+    }
+  });
 
   function start() {
     var area = $('lesson-external-links-area');
